@@ -65,7 +65,10 @@ def main():
     with open("/input/" + name, "rb") as fh:
         data = fh.read()
 
-    head = data[: data.find(b"\n")].split()
+    # find() is -1 for a single-line file with no trailing newline
+    # (e.g. b"1 0"); data[:-1] would truncate the header, so guard it.
+    nl = data.find(b"\n")
+    head = data[:nl].split() if nl >= 0 else data.split()
     n = int(head[0])
     m = int(head[1])
 
